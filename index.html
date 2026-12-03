@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e7">
+<title>Nada &amp; Ziad — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f0e7;--olive:#62694b;--deep:#343b2d;--gold:#b99a60;--wine:#672d39}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--deep);font-family:Montserrat, sans-serif}
+.cover{height:100svh;min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;position:relative;overflow:hidden;background:linear-gradient(#17150f35,#17150f35),url('cover-heart.webp') center 48%/cover no-repeat;padding:24px}
+.envelope-image{display:block;position:relative;width:min(76vw,650px);max-height:78svh;aspect-ratio:1081/763;padding:0;border:0;background:transparent;cursor:pointer;overflow:visible;filter:drop-shadow(0 20px 24px #17140d55);perspective:1100px}
+.tap-label{font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.32em;font-weight:500;color:#f4e8ca;text-shadow:0 2px 8px #17140d99;text-transform:uppercase;transition:opacity .35s ease,transform .35s ease}
+.cover.closing .tap-label{opacity:0;transform:translateY(-6px)}
+.envelope-image img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:2px}
+.invite{display:none;min-height:100svh;padding:78px 22px 64px;text-align:center;position:relative;overflow:hidden;background:#d9cfb9}
+.photo-slides{position:absolute;inset:0;overflow:hidden;z-index:0}
+.photo-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.015)}
+.photo-slides img.active{opacity:1}
+.photo-wash{position:absolute;inset:0;background:rgba(245,240,231,.12);z-index:1;pointer-events:none}
+.cover.closing{opacity:0;transition:opacity .45s ease .72s}.invite.show{display:block;animation:fade .9s both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.frame{max-width:680px;margin:auto;border:1px solid #b99a60d0;padding:54px 22px 48px;position:relative;z-index:2;background:rgba(245,240,231,.68);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 30px #29251a22}
+.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold);font-size:18px;background:var(--paper);padding:0 12px;left:50%;transform:translateX(-50%)}
+.frame:before{top:-12px}.frame:after{bottom:-12px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#424a32;font-weight:500;text-shadow:0 1px 0 #fff9}
+.script{font-family:"Great Vibes",cursive;color:#4b5537;font-size:clamp(52px,10vw,82px);line-height:1.1;margin:26px 0 12px;text-shadow:0 1px 0 #fff8}
+.amp{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:35px}
+.message{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.5;margin:26px auto;color:#4b5537;max-width:460px;text-shadow:0 1px 0 #fff9}
+.rule{width:54px;height:1px;background:var(--gold);margin:28px auto}
+.date{display:block;width:100%;font-family:"Cormorant Garamond",serif;font-size:clamp(17px,3.5vw,30px);letter-spacing:.015em;color:#292f23;font-weight:600;text-shadow:0 1px 0 #fff9;white-space:nowrap;line-height:1.25;text-align:center}
+.date .gold-date{color:#8b682d}
+.time{font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:.04em;color:#292f23;margin-top:12px;text-transform:none;font-weight:600;text-shadow:0 1px 0 #fff9}
+.venue{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:#292f23;margin:14px 0 6px;text-shadow:0 1px 0 #fff9}
+.small{font-size:11px;letter-spacing:.18em;color:#343b2d;text-transform:uppercase;font-weight:500}
+.countdown{display:flex;justify-content:center;gap:clamp(12px,4vw,32px);margin:34px 0 8px}
+.unit strong{display:block;font:500 32px "Cormorant Garamond",serif;color:var(--olive)}
+.unit span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#777965}
+.location{display:inline-block;margin-top:30px;padding:12px 22px;border:1px solid var(--gold);color:var(--olive);text-decoration:none;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.footer{font-family:"Great Vibes";font-size:28px;color:var(--olive);margin-top:35px}
+.music{position:fixed;right:16px;bottom:16px;border:1px solid var(--gold);background:#f5f0e7eF;color:var(--olive);border-radius:50%;width:44px;height:44px;cursor:pointer;display:none}
+.music.show{display:block}
+@media(max-width:480px){.cover{padding:16px;gap:14px}.envelope-image{width:min(92vw,560px);max-height:68svh}.tap-label{font-size:10px}.frame{padding:45px 16px}.message{font-size:20px}.date{font-size:clamp(14px,4vw,19px);letter-spacing:0}}
+/* Keep the date and signature sentence on one line on narrow screens */
+@media(max-width:600px){
+  .date{font-size:clamp(19px,7.6vw,30px);letter-spacing:0;white-space:nowrap;width:100%;margin:0 auto;transform:none}
+  .message.signature-line{display:block;box-sizing:border-box;width:100%;max-width:none;margin:20px auto 28px!important;padding:0;font-size:clamp(15px,5.1vw,27px)!important;line-height:1.25!important;letter-spacing:-.025em;white-space:nowrap;transform:none}
+}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover" aria-label="Wedding invitation envelope">
+  <button class="envelope-image" id="envelope" type="button" aria-label="Open invitation">
+    <img class="envelope-base" src="envelope-cover.webp" alt="Nada and Ziad wedding envelope">
+  </button>
+  <div class="tap-label">TAP TO OPEN</div>
+</section>
+<main class="invite" id="invite">
+  <div class="photo-slides" aria-hidden="true">
+    <img class="active" src="photo-1.jpg" alt="">
+    <img src="photo-2.jpg" alt="">
+    <img src="photo-3.jpg" alt="">
+    <img src="photo-4.jpg" alt="">
+    <img src="photo-5.jpg" alt="">
+    <img src="photo-6.jpg" alt="">
+    <img src="photo-7.jpg" alt="">
+  </div>
+  <div class="photo-wash" aria-hidden="true"></div>
+  <div class="frame">
+    <div class="message">Joyfully invite you to celebrate<br>the beginning of their forever</div>
+    <div class="script">Nada <span class="amp">&amp;</span> Ziad</div>
+    <div class="rule"></div>
+    <div class="eyebrow">Save the date</div>
+    <div class="date">Monday · <span class="gold-date">7</span> December <span class="gold-date">2026</span></div>
+    <div class="time">At the Nile Museum · Aswan</div>
+    <div class="message signature-line" style="font-style:italic;font-size:27px;line-height:1.35;font-weight:600;margin:20px auto 28px;color:#26351f">Here's to love, laughter &amp; forever.</div>
+    <div class="rule"></div>
+    <div class="small">Counting down to our special day</div>
+    <div class="countdown" aria-live="polite">
+      <div class="unit"><strong id="days">000</strong><span>Days</span></div>
+      <div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+      <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
+    <a class="location" href="https://maps.google.com/?q=Nile+Museum+Aswan" target="_blank" rel="noopener">View location</a>
+    <div class="footer">We can't wait to celebrate with you</div>
+  </div>
+</main>
+<button class="music" id="music" aria-label="Play music">♫</button>
+<audio id="song" src="wedding-music.mp3" loop preload="auto"></audio>
+<script>
+const envelope=document.getElementById('envelope'), cover=document.getElementById('cover'), invite=document.getElementById('invite');
+let opened=false;
+const slideImages=[...document.querySelectorAll('.photo-slides img')];
+let currentSlide=0;
+function startPhotoSlideshow(){setInterval(()=>{slideImages[currentSlide].classList.remove('active');currentSlide=(currentSlide+1)%slideImages.length;slideImages[currentSlide].classList.add('active')},4200)}
+function openInvite(){
+  if(opened)return; opened=true;
+  song.play().then(()=>{music.textContent='Ⅱ'}).catch(()=>{music.textContent='♫'});
+  cover.classList.add('closing');
+  setTimeout(()=>{cover.style.display='none';invite.classList.add('show');music.classList.add('show');startPhotoSlideshow()},500)
+}
+envelope.addEventListener('click',openInvite);
+const target=new Date('2026-12-07T18:00:00+02:00').getTime();
+function tick(){let diff=Math.max(0,target-Date.now());document.getElementById('days').textContent=String(Math.floor(diff/86400000)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(diff/3600000)%24).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(diff/60000)%60).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(diff/1000)%60).padStart(2,'0')}
+tick();setInterval(tick,1000);
+const song=document.getElementById('song'), music=document.getElementById('music');
+music.addEventListener('click',async()=>{if(song.paused){try{await song.play();music.textContent='Ⅱ'}catch(e){music.textContent='♫'}}else{song.pause();music.textContent='♫'}});
+</script>
+</body>
+</html>
